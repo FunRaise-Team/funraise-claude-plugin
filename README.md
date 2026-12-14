@@ -12,16 +12,16 @@ Ask Claude about Taiwan real estate and get answers from Funraise data. Type `/f
 | `skills/funraise/references/data-sources.md` | Data source reference that Claude reads when it needs to choose one |
 | `skills/list-recipes/SKILL.md` | The `/list-recipes` skill: lists your personal, team and official recipes in one place, lets you pick one, and runs it with new inputs |
 | `skills/save-recipe/SKILL.md` | The `/save-recipe` skill: saves the workflow from this conversation as a Funraise recipe, to your personal recipes or a team's, as a new recipe or a new version of an existing one |
-| `.mcp.json` | The Funraise connector, `https://connector.mcp.funraise.ai/c/default/mcp` |
+| `.mcp.json` | The Funraise connector configuration |
 
-## Install and use
+## Getting started
 
-1. Install the plugin from **Customize > Plugins** in Claude.
+1. Add the plugin from **Customize > Plugins** in Claude.
 2. Open the plugin's **Connectors** tab, connect Funraise, and sign in with Google or Microsoft. New accounts complete a short profile on first sign-in.
 3. In a chat, type `/`, choose `funraise`, and write your question. For example:
    `/funraise What was the average unit price of office transactions in Xinyi District in 2025?`
 
-Requirements: a Pro, Max, Team, or Enterprise plan, with **Code execution and file creation** turned on under **Settings > Capabilities** (skills run in Claude's sandbox).
+Requirements: a Pro, Max, Team, or Enterprise plan, with **Code execution and file creation** turned on in Claude's capabilities (skills run in Claude's sandbox).
 
 In Claude Code the same skill is `/funraise:funraise`.
 
@@ -35,19 +35,17 @@ Type `/list-recipes` (in Claude Code, `/funraise:list-recipes`), or say 「列�
 
 Recipes are saved through the connector you choose: a personal connector saves personal recipes, a team connector saves that team's recipes. The recipe feature is currently open on some connections only; if yours doesn't have it yet, the skill says so instead of saving.
 
-Before the directory listing is live, you can add this repository as a marketplace from **Customize > Plugins > Add > Add marketplace**.
-
 ## Data and privacy
 
 The plugin itself contains only instructions and the connector address. It runs no code and stores nothing.
 
-When Claude uses the connector, your question's search parameters (such as city, district, parcel number, or company name) are sent to `connector.mcp.funraise.ai`, operated by Funraise, which queries Funraise's data and returns the results. Signing in to the connector is handled by Funraise's OAuth server at `app.mcp.funraise.ai`. Some optional data sources (property transcripts) can incur charges; the skill always asks for your explicit confirmation before running one.
+When Claude uses the connector, your question's search parameters (such as city, district, parcel number, or company name) are sent to the Funraise connector server, operated by Funraise, which queries Funraise's data and returns the results. Signing in to the connector is handled by Funraise's OAuth server. Some optional data sources (property transcripts) can incur charges; the skill always asks for your explicit confirmation before running one.
 
-Privacy policy: https://mcp.funraise.tw/privacy/
+The privacy policy is linked from this plugin's directory listing.
 
 ## Support
 
-https://mcp.funraise.tw/support/
+See the Funraise website linked from this plugin's directory listing.
 
 ## License
 
