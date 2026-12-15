@@ -17,9 +17,11 @@ Ask Claude about Taiwan real estate and get answers from Funraise data. Type `/f
 ## Getting started
 
 1. Add the plugin from **Customize > Plugins** in Claude.
-2. Open the plugin's **Connectors** tab, connect Funraise, and sign in with Google or Microsoft. New accounts complete a short profile on first sign-in.
+2. **Connect the connector. Adding the plugin does not do this for you.** The connector starts as *Not added*: open the plugin's **Connectors** tab, press **Connect** on `funraise`, and sign in with Google or Microsoft. New accounts complete a short profile on first sign-in (currently in Traditional Chinese) and are then returned to the authorization page automatically. A personal account includes a free trial of 300 tool executions per month.
 3. In a chat, type `/`, choose `funraise`, and write your question. For example:
    `/funraise What was the average unit price of office transactions in Xinyi District in 2025?`
+
+If Claude says it cannot find any Funraise tools, step 2 has not been completed for that conversation.
 
 Requirements: a Pro, Max, Team, or Enterprise plan, with **Code execution and file creation** turned on in Claude's capabilities (skills run in Claude's sandbox).
 
