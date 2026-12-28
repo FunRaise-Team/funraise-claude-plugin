@@ -10,7 +10,7 @@ Ask Claude about Taiwan real estate and get answers from Funraise data. Type `/f
 |---|---|
 | `skills/funraise/SKILL.md` | The `/funraise` skill: how Claude picks data sources, reads tool schemas, and interprets responses |
 | `skills/funraise/references/data-sources.md` | Data source reference that Claude reads when it needs to choose one |
-| `skills/list-recipes/SKILL.md` | The `/list-recipes` skill: lists your personal, team and official recipes in one place, lets you pick one, and runs it with new inputs |
+| `skills/list-recipes/SKILL.md` | The `/list-recipes` skill: lists the personal recipes you saved, lets you pick one, and runs it with new inputs. The steps Claude follows to run a recipe and report back are written in this file |
 | `skills/save-recipe/SKILL.md` | The `/save-recipe` skill: saves the workflow from this conversation as a Funraise recipe, to your personal recipes or a team's, as a new recipe or a new version of an existing one |
 | `.mcp.json` | The Funraise connector configuration |
 
@@ -33,15 +33,21 @@ After finishing a piece of work with Funraise data, type `/save-recipe` (in Clau
 
 ### Run a saved recipe
 
-Type `/list-recipes` (in Claude Code, `/funraise:list-recipes`), or say 「列出我的食譜」. Claude gathers your personal recipes, your teams' recipes and the official recipes from every Funraise connector you've connected, lists them in one place, and lets you pick one. It then asks for this time's inputs before running the recipe.
+Type `/list-recipes` (in Claude Code, `/funraise:list-recipes`), or say 「列出我的食譜」. Claude lists the personal recipes you saved and lets you pick one. It asks for any inputs you haven't given yet, runs the recipe, and gives you the result. If the recipe left something unclear, Claude asks before changing it.
 
-Recipes are saved through the connector you choose: a personal connector saves personal recipes, a team connector saves that team's recipes. The recipe feature is currently open on some connections only; if yours doesn't have it yet, the skill says so instead of saving.
+`/list-recipes` lists and runs personal recipes only. `/save-recipe` saves through the connector you choose: a personal connector saves to your personal recipes, a team connector saves to that team's recipes.
 
 ## Data and privacy
 
-The plugin itself contains only instructions and the connector address. It runs no code and stores nothing.
+The plugin itself contains only instructions and the connector address. It runs no code and stores nothing on your device. Saved recipes are stored by Funraise.
 
-When Claude uses the connector, your question's search parameters (such as city, district, parcel number, or company name) are sent to the Funraise connector server, operated by Funraise, which queries Funraise's data and returns the results. Signing in to the connector is handled by Funraise's OAuth server. Some optional data sources (property transcripts) can incur charges; the skill always asks for your explicit confirmation before running one.
+When Claude uses the connector, your question's search parameters (such as city, district, parcel number, or company name) are sent to the Funraise connector server, operated by Funraise, which queries Funraise's data and returns the results. The recipe skills also exchange the following with the same server:
+
+- **Listing and running a recipe** fetches the recipe you saved: its purpose, inputs, rules, steps and output format. Input values you have already given may be sent along when the recipe is fetched. If a Funraise tool used in a recipe has been renamed, the server updates the tool name or parameter in the recipe; when the version you run was updated this way, Claude tells you and asks before continuing.
+- **Saving a recipe** sends the recipe's name, purpose, steps, rules, output format, and the inputs with example values from this conversation. It can also include a short paraphrase of the requests that shaped the recipe. Claude shows you a summary, including any paraphrase, and saves only after you agree. Recipes saved to a team are visible to that team.
+- **After a run**, Claude reports whether the run succeeded, roughly how many tool calls it took, how many unclear points were written into the recipe, and a description of any that were not.
+
+Signing in to the connector is handled by Funraise's OAuth server. Some optional data sources (property transcripts) can incur charges; the skill always asks for your explicit confirmation before running one.
 
 The privacy policy is linked from this plugin's directory listing.
 
